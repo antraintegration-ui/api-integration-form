@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Integration Requirements Form</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .form-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .form-header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .form-section {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #4f46e5;
+            transition: all 0.3s ease;
+        }
+
+        .form-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #4f46e5;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.95em;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            border-color: #4f46e5;
+            background: #f8fafc;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: #4f46e5;
+        }
+
+        .checkbox-item.checked {
+            border-color: #4f46e5;
+            background: #eef2ff;
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .radio-item:hover {
+            border-color: #4f46e5;
+            background: #f8fafc;
+        }
+
+        .radio-item input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: #4f46e5;
+        }
+
+        .radio-item.checked {
+            border-color: #4f46e5;
+            background: #eef2ff;
+        }
+
+        .submit-section {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 2px solid #f1f5f9;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            color: white;
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+            min-width: 200px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(79, 70, 229, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f4f6;
+            border-radius: 50%;
+            border-top-color: #4f46e5;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .message {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .success-message {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 2px solid #bbf7d0;
+        }
+
+        .error-message {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 2px solid #fecaca;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .form-header {
+                padding: 30px 20px;
+            }
+            
+            .form-header h1 {
+                font-size: 2em;
+            }
+            
+            .form-body {
+                padding: 30px 20px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .checkbox-grid,
+            .radio-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 5px;
+            color: #6b7280;
+            cursor: help;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #374151;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1><i class="fas fa-code-branch"></i> API Integration Requirements</h1>
+            <p>Please provide detailed information about your API integration needs</p>
+        </div>
+
+        <div class="form-body">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <form id="requirementForm">
+                <div class="form-grid">
+                    <!-- Basic Information Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-user"></i>
+                            Basic Information
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerName">Customer/Company Name</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="customerName" name="customerName" 
+                                       placeholder="Enter your company name">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Sales Person Name</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="contactEmail" name="contactEmail" 
+                                       placeholder="Enter sales person name">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="softwareName">
+                                Software/Portal/Database Name for API Integration
+                                <span class="tooltip">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span class="tooltiptext">Name of the software or portal you want to integrate with Tally</span>
+                                </span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="text" id="softwareName" name="softwareName" 
+                                       placeholder="e.g., Shopify, WooCommerce, Custom ERP">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Integration Type Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-exchange-alt"></i>
+                            Integration Type
+                        </div>
+
+                        <div class="form-group">
+                            <label>Data Operation Required</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="importExport" value="Import">
+                                    <span>Import Data</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="importExport" value="Export">
+                                    <span>Export Data</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="importExport" value="Both">
+                                    <span>Both Import & Export</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Data Flow Direction</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="dataFlow" value="Software to Tally">
+                                    <span>Software → Tally</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="dataFlow" value="Tally to Software">
+                                    <span>Tally → Software</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="dataFlow" value="Bidirectional">
+                                    <span>Bidirectional</span>
+                                </label>
+								
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transaction Details Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            Transaction Details
+                        </div>
+
+                        <div class="form-group">
+                            <label>Transaction Types (Select all that apply)</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="transactionTypes" value="Sales Invoice">
+                                    <span>Sales Invoice</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="transactionTypes" value="Purchase Invoice">
+                                    <span>Purchase Invoice</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="transactionTypes" value="Payment Voucher">
+                                    <span>Payment Voucher</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="transactionTypes" value="Receipt Voucher">
+                                    <span>Receipt Voucher</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="transactionTypes" value="Journal Entries">
+                                    <span>Journal Entries</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="transactionTypes" value="Credit Note">
+                                    <span>Credit Note</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="transactionTypes" value="Debit Note">
+                                    <span>Debit Note</span>
+                                </label>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 15px;">
+                                <label for="othersTransaction">Others</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="othersTransaction" name="othersTransaction" 
+                                           placeholder="e.g., Stock Journal, GRN, Other...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Transaction Category</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="transactionType" value="Accounting">
+                                    <span>Accounting</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="transactionType" value="Inventory">
+                                    <span>Inventory</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="transactionType" value="Both">
+                                    <span>Both</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuration Settings Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-cogs"></i>
+                            Configuration Settings
+                        </div>
+
+                        <div class="form-group">
+                            <label>E-Invoice Integration Required?</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="eInvoice" value="Yes">
+                                    <span>Yes</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="eInvoice" value="No">
+                                    <span>No</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Master Data Integration Required?</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="masterData" value="Yes">
+                                    <span>Yes</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="masterData" value="No">
+                                    <span>No</span>
+                                </label>
+                            </div>
+                            
+                            <div class="checkbox-grid" style="margin-top: 15px;">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="masterDataTypes" value="Party Master">
+                                    <span>Party Master</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="masterDataTypes" value="Stock Master">
+                                    <span>Stock Master</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Currency Support</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="currency" value="INR Only">
+                                    <span>INR</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="currency" value="Multi-Currency">
+                                    <span>Foreign</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Number of Companies</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="companies" value="Single Company">
+                                    <span>Single</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="companies" value="Multiple Companies">
+                                    <span>Multiple</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Operation Type</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="creationModification" value="Creation Only">
+                                    <span>Creation</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="creationModification" value="Modification Only">
+                                    <span>Modification</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="creationModification" value="Both">
+                                    <span>Both</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Requirements Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-list-ul"></i>
+                            Additional Requirements
+                        </div>
+
+                        <div class="form-group">
+                            <label for="additionalRequirements">
+                                Additional Requirements or Special Notes
+                                <span class="tooltip">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span class="tooltiptext">Any specific requirements, custom fields, or special business logic</span>
+                                </span>
+                            </label>
+                            <textarea id="additionalRequirements" name="additionalRequirements" 
+                                    rows="4" placeholder="Please describe any additional requirements, custom fields needed, specific business rules, or integration timeline..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Requirements
+                    </button>
+                </div>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p style="margin-top: 15px; color: #6b7280;">Submitting your requirements...</p>
+            </div>
+
+            <div class="message success-message" id="successMessage">
+                <i class="fas fa-check-circle" style="margin-right: 10px;"></i>
+                <strong>Success!</strong> Your requirements have been submitted successfully. We'll get back to you soon.
+            </div>
+
+            <div class="message error-message" id="errorMessage">
+                <i class="fas fa-exclamation-triangle" style="margin-right: 10px;"></i>
+                <strong>Error!</strong> There was an issue submitting your form. Please try again.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbysu4fmLUJo7mDDPwnT5_GQSAOpKQi8PgEbH0OrJTiXpFLw5q6qD22YLJOUwpOIhnTcyQ/exec'; // Replace with your Apps Script URL
+
+        // Progress tracking
+        function updateProgress() {
+            const form = document.getElementById('requirementForm');
+            const allInputs = form.querySelectorAll('input, select, textarea');
+            const filledInputs = Array.from(allInputs).filter(input => {
+                if (input.type === 'radio') {
+                    return form.querySelector(`input[name="${input.name}"]:checked`);
+                } else if (input.type === 'checkbox') {
+                    return form.querySelectorAll(`input[name="${input.name}"]:checked`).length > 0;
+                }
+                return input.value.trim() !== '';
+            });
+            
+            const progress = (filledInputs.length / allInputs.length) * 100;
+            document.getElementById('progressFill').style.width = `${Math.min(progress, 100)}%`;
+        }
+
+        // Radio button styling
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change',function() {
+                // Remove checked class from all items in this group
+                document.querySelectorAll(`input[name="${this.name}"]`).forEach(r => {
+                    r.closest('.radio-item').classList.remove('checked');
+                });
+                // Add checked class to selected item
+                this.closest('.radio-item').classList.add('checked');
+                updateProgress();
+            });
+        });
+
+        // Checkbox styling
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    this.closest('.checkbox-item').classList.add('checked');
+                } else {
+                    this.closest('.checkbox-item').classList.remove('checked');
+                }
+                updateProgress();
+            });
+        });
+
+        // Input field progress tracking
+        document.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('input', updateProgress);
+            field.addEventListener('change', updateProgress);
+        });
+
+        // Form submission
+        document.getElementById('requirementForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const form = e.target;
+            
+            // Simple form fields
+            const simpleFields = [
+                'customerName', 'contactEmail', 'softwareName', 'importExport', 
+                'dataFlow', 'eInvoice', 'masterData', 'currency', 'companies', 
+                'transactionType', 'creationModification', 'additionalRequirements',
+                'othersTransaction'
+            ];
+            
+            simpleFields.forEach(field => {
+                const element = form[field];
+                if (element) {
+                    if (element.type === 'radio') {
+                        const checked = form.querySelector(`input[name="${field}"]:checked`);
+                        formData.append(field, checked ? checked.value : '');
+                    } else {
+                        formData.append(field, element.value || '');
+                    }
+                }
+            });
+            
+            // Transaction types (checkboxes)
+            const transactionTypes = [];
+            const checkboxes = form.querySelectorAll('input[name="transactionTypes"]:checked');
+            checkboxes.forEach(checkbox => {
+                transactionTypes.push(checkbox.value);
+            });
+            formData.append('transactionTypes', transactionTypes.join(', '));
+            
+            // Master data types (checkboxes)
+            const masterDataTypes = [];
+            const masterCheckboxes = form.querySelectorAll('input[name="masterDataTypes"]:checked');
+            masterCheckboxes.forEach(checkbox => {
+                masterDataTypes.push(checkbox.value);
+            });
+            formData.append('masterDataTypes', masterDataTypes.join(', '));
+            
+            // Show loading state
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('submitBtn').disabled = true;
+            
+            // Submit to Google Apps Script
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: formData,
+                mode: 'no-cors'
+            })
+            .then(() => {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('submitBtn').disabled = false;
+                form.reset();
+                
+                // Reset progress bar
+                document.getElementById('progressFill').style.width = '0%';
+                
+                // Remove all checked classes
+                document.querySelectorAll('.radio-item.checked, .checkbox-item.checked').forEach(item => {
+                    item.classList.remove('checked');
+                });
+                
+                // Scroll to success message
+                document.getElementById('successMessage').scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            })
+            .catch(error => {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('submitBtn').disabled = false;
+                console.error('Error:', error);
+                
+                // Scroll to error message
+                document.getElementById('errorMessage').scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            });
+        });
+
+        // Initialize progress on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            
+            // Add smooth scrolling for form sections
+            const sections = document.querySelectorAll('.form-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'all 0.6s ease';
+                observer.observe(section);
+            });
+        });
+
+        // Enhanced mobile experience
+        if (window.innerWidth <= 768) {
+            // Adjust form for mobile
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.style.margin = '0 0 20px 0';
+                section.style.padding = '20px';
+            });
+            
+            // Mobile-friendly input focus
+            document.querySelectorAll('input, select, textarea').forEach(field => {
+                field.addEventListener('focus', function() {
+                    setTimeout(() => {
+                        this.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'center' 
+                        });
+                    }, 300);
+                });
+            });
+        }
+
+        // Add floating progress indicator
+        function createFloatingProgress() {
+            const floatingDiv = document.createElement('div');
+            floatingDiv.innerHTML = `
+                <div style="
+                    position: fixed;
+                    bottom: 30px;
+                    right: 30px;
+                    background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 50px;
+                    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+                    font-weight: 600;
+                    z-index: 1000;
+                    font-size: 14px;
+                    display: none;
+                    align-items: center;
+                    gap: 10px;
+                " id="floatingProgress">
+                    <i class="fas fa-tasks"></i>
+                    <span id="progressText">0% Complete</span>
+                </div>
+            `;
+            document.body.appendChild(floatingDiv);
+        }
+
+        // Update floating progress
+        function updateFloatingProgress() {
+            const form = document.getElementById('requirementForm');
+            const allInputs = form.querySelectorAll('input, select, textarea');
+            const filledInputs = Array.from(allInputs).filter(input => {
+                if (input.type === 'radio') {
+                    return form.querySelector(`input[name="${input.name}"]:checked`);
+                } else if (input.type === 'checkbox') {
+                    return form.querySelectorAll(`input[name="${input.name}"]:checked`).length > 0;
+                }
+                return input.value.trim() !== '';
+            });
+            
+            const progress = Math.round((filledInputs.length / allInputs.length) * 100);
+            const progressText = document.getElementById('progressText');
+            const floatingProgress = document.getElementById('floatingProgress');
+            
+            if (progressText) {
+                progressText.textContent = `${progress}% Complete`;
+                
+                if (progress > 0 && progress < 100) {
+                    floatingProgress.style.display = 'flex';
+                } else {
+                    floatingProgress.style.display = 'none';
+                }
+            }
+        }
+
+        // Initialize floating progress
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingProgress();
+            
+            // Update floating progress on form changes
+            document.querySelectorAll('input, select, textarea').forEach(field => {
+                field.addEventListener('input', updateFloatingProgress);
+                field.addEventListener('change', updateFloatingProgress);
+            });
+            
+            updateFloatingProgress();
+        });
+    </script>
+</body>
+</html>
